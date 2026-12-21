@@ -28,10 +28,25 @@
   background: transparent;
   color: #873e00;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 
 .logoutButton:hover {
   background: #873e00;
   color: #fff;
+}
+
+@media (max-width: 600px) {
+  .brandHeader img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .logoutButton {
+    top: 8px;
+    right: 8px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
 }

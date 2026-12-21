@@ -6,7 +6,6 @@ export const login = async (email, password) => {
   const response = await axios.post(`${API_URL}/login`, { email, password });
   const data = response.data;
 
-  // Enregistre la connexion pour pouvoir la retrouver et la supprimer ensuite
   localStorage.setItem("user", JSON.stringify(data));
   if (data.token) {
     localStorage.setItem("token", data.token);
@@ -15,9 +14,18 @@ export const login = async (email, password) => {
   return data;
 };
 
-export const logout = () => {
-  localStorage.removeItem("user");
-  localStorage.removeItem("token");
+export const logout = async () => {
+  const user = getCurrentUser();
+
+  try {
+    // Prévient le serveur (pour lastLogoutAt). Si la route n'existe pas, on ignore l'erreur.
+    await axios.post(`${API_URL}/logout`, { email: user?.email });
+  } catch (error) {
+    // La déconnexion locale doit toujours fonctionner
+  } finally {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+  }
 };
 
 export const getCurrentUser = () => {
