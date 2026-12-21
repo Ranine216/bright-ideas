@@ -1,5 +1,4 @@
 .brandHeader {
-  position: relative;
   text-align: center;
   margin-bottom: 0px;
 }
@@ -18,21 +17,23 @@
   font-weight: 500;
 }
 
-.logoutButton {
-  position: absolute;
+/* Fixé en haut à droite de l'écran, indépendant de la largeur du header */
+.authButton {
+  position: fixed;
   top: 16px;
   right: 16px;
+  z-index: 10;
   padding: 8px 16px;
   border: 1px solid #873e00;
   border-radius: 8px;
-  background: transparent;
+  background: #fff8f0;
   color: #873e00;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 
-.logoutButton:hover {
+.authButton:hover {
   background: #873e00;
   color: #fff;
 }
@@ -43,7 +44,7 @@
     height: 120px;
   }
 
-  .logoutButton {
+  .authButton {
     top: 8px;
     right: 8px;
     padding: 6px 12px;

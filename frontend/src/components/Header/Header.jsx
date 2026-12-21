@@ -1,30 +1,37 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import logo from '../../assets/logo.png';
 import styles from './Header.module.css';
 import { logout, isLoggedIn } from '../../services/authService';
 
+// Pages où le bouton ne doit pas apparaître (connexion, inscription, mot de passe oublié)
+const AUTH_PAGES = ['/', '/login', '/register', '/forgot-password'];
+
 function Header() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = async () => {
     await logout();
     navigate('/login');
   };
 
+  const showButton = !AUTH_PAGES.includes(location.pathname);
+
   return (
     <div className={styles.brandHeader}>
       <img src={logo} alt="Bright Ideas Logo" />
 
-      {isLoggedIn() ? (
-        <button className={styles.logoutButton} onClick={handleLogout}>
-          Se déconnecter
-        </button>
-      ) : (
-        <Link to="/login" className={styles.logoutButton}>
-          Se connecter
-        </Link>
-      )}
+      {showButton &&
+        (isLoggedIn() ? (
+          <button className={styles.authButton} onClick={handleLogout}>
+            Se déconnecter
+          </button>
+        ) : (
+          <Link to="/login" className={styles.authButton}>
+            Se connecter
+          </Link>
+        ))}
     </div>
   );
 }
