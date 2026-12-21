@@ -1,0 +1,37 @@
+.brandHeader {
+  position: relative;
+  text-align: center;
+  margin-bottom: 0px;
+}
+
+.brandHeader img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.brandHeader p {
+  color: #6F4E37;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.logoutButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 16px;
+  border: 1px solid #873e00;
+  border-radius: 8px;
+  background: transparent;
+  color: #873e00;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logoutButton:hover {
+  background: #873e00;
+  color: #fff;
+}
